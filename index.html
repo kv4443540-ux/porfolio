@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>My Portfolio</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <img src="images/myprofile.jpeg"
+     alt="My Profile Photo"
+     class="profile-img">
+        <h1>Hello, I'm <span>Keerthivasan</span></h1>
+        <h2>B.Tech Information Technology Student</h2>
+        <p>Welcome to my personal portfolio website.</p>
+        <a href="#about" class="btn">Explore More</a>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I am a B.Tech Information Technology student.
+            I am interested in Java programming and web development.
+            I love learning new technologies and creating projects.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills">
+            <div>Java</div>
+            <div>HTML</div>
+            <div>CSS</div>
+            <div>Basic Programming</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="project">
+            <h3>Personal Portfolio Website</h3>
+            <p>Created using HTML, CSS and Java.</p>
+        </div>
+        <div class="project">
+            <h3>Student Registration</h3>
+            <p>A simple student registration project.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+
+        <form action="/contact" method="POST">
+            <input type="text" name="name"
+                   placeholder="D.Keerthivasan" required>
+
+            <input type="email" name="email"
+                   placeholder="kv4443540@gmail.com" required>
+
+            <textarea name="message"
+                      placeholder="Let's contact!
+                      Thanks for your visiting"
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Keerthivasan | My Portfolio</p>
+    </footer>
+<script>
+const words = [
+    "Java Developer",
+    "Web Developer",
+    "IT Student"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typingEffect() {
+
+    const element = document.querySelector(".typing");
+
+    if (!element) return;
+
+    const word = words[wordIndex];
+
+    if (!deleting) {
+        element.textContent = word.substring(0, ++charIndex);
+
+        if (charIndex === word.length) {
+            deleting = true;
+            setTimeout(typingEffect, 1000);
+            return;
+        }
+    } else {
+        element.textContent = word.substring(0, --charIndex);
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typingEffect, deleting ? 60 : 100);
+}
+
+typingEffect();
+</script>
+</body>
+</body>
+</html>
+<section id="home" class="hero">
